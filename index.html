@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KT 6 - HTML API Demo</title>
+    <link rel="stylesheet" href="public/css/style.css">
+    
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="header">
+            <h1>Демонстрация Web API</h1>
+            <p class="subtitle">Fake API • WebSockets • Server-Sent Events</p>
+        </header>
+
+       
+        <nav class="navigation">
+            <button class="nav-btn active" data-section="fake-api">Fake API</button>
+            <button class="nav-btn" data-section="websocket"> WebSocket Чат</button>
+            <button class="nav-btn" data-section="sse">SSE Обновления</button>
+        </nav>
+
+        <!-- Секция 1: Fake API (JSONPlaceholder) -->
+        <section id="fake-api" class="section active">
+            <div class="section-header">
+                <h2>Работа с Fake API (JSONPlaceholder)</h2>
+                <p>Загрузка данных с помощью Fetch API</p>
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="resource-select">Выберите ресурс:</label>
+                    <select id="resource-select" class="select">
+                        <option value="users">Пользователи</option>
+                        <option value="posts">Посты</option>
+                        <option value="comments">Комментарии</option>
+                        <option value="albums">Альбомы</option>
+                        <option value="photos">Фото</option>
+                        <option value="todos">Задачи</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label for="limit-select">Количество:</label>
+                    <select id="limit-select" class="select">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+                <button id="load-data-btn" class="btn btn-primary">Загрузить данные</button>
+            </div>
+
+            <div id="api-status" class="status"></div>
+            <div id="api-results" class="results"></div>
+        </section>
+
+       
+        <section id="websocket" class="section">
+            <div class="section-header">
+                <h2>WebSocket Чат в реальном времени</h2>
+                <p>Обмен сообщениями через WebSocket соединение</p>
+            </div>
+
+            
+            <div id="login-form" class="login-form">
+                <h3>Введите ваше имя:</h3>
+                <div class="input-group">
+                    <input type="text" id="username-input" class="input" placeholder="Ваше имя" maxlength="20">
+                    <button id="join-chat-btn" class="btn btn-primary">Войти в чат</button>
+                </div>
+            </div>
+
+            
+            <div id="chat-interface" class="chat-interface" style="display: none;">
+                <div class="chat-info">
+                    <div class="connection-status">
+                        <span id="ws-status" class="status-indicator">Отключено</span>
+                    </div>
+                    <div class="online-users">
+                        <strong>Онлайн:</strong>
+                        <span id="online-count">0</span>
+                        <div id="users-list" class="users-list"></div>
+                    </div>
+                </div>
+
+                <div id="chat-messages" class="chat-messages"></div>
+
+                <div class="chat-input-container">
+                    <input type="text" id="message-input" class="input" placeholder="Введите сообщение..." maxlength="500">
+                    <button id="send-message-btn" class="btn btn-primary">Отправить</button>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="sse" class="section">
+            <div class="section-header">
+                <h2>Server-Sent Events (SSE)</h2>
+                <p>Получение обновлений с сервера в реальном времени</p>
+            </div>
+
+            <div class="controls">
+                <button id="sse-connect-btn" class="btn btn-primary">Подключиться к SSE</button>
+                <button id="sse-disconnect-btn" class="btn btn-secondary" disabled>Отключиться</button>
+                <button id="sse-clear-btn" class="btn btn-secondary">Очистить</button>
+            </div>
+
+            <div id="sse-status" class="status"></div>
+            <div id="sse-events" class="sse-events"></div>
+        </section>
+
+     
+        <footer class="footer">
+            <p>Создано для демонстрации работы с Web API | 2025</p>
+        </footer>
+    </div>
+
+    
+    <script src="public/js/navigation.js"></script>
+    <script src="public/js/fakeApi.js"></script>
+    <script src="public/js/websocket.js"></script>
+    <script src="public/js/sse.js"></script>
+    <script src="public/js/app.js"></script>
+</body>
+</html>
